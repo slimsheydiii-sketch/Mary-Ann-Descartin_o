@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mary Ann Descartin | Portfolio</title>
+    <style>
+        :root {
+            /* Color Palette */
+            --bg-light-grey: #8dfa56;  /* Cool grey background */
+            --info-bg: #f04d9c;        /* Yellow Green (YellowGreen) for information */
+            --brand-power: #1e88e5;    /* Professional Blue */
+            --text-dark: #0f172a;      /* Deep Slate for high contrast */
+            --text-white: #7890f3;
+            --white: #151010;
+
+            /* Typography Scale */
+            --fs-h1: 2.2rem;
+            --fs-h2: 1.6rem;
+            --fs-body: 1.1rem;
+            --fs-btn: 0.9rem;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-light-grey);
+            margin: 0;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-left h1 { 
+            color: var(--brand-power); 
+            margin: 0;
+            font-size: var(--fs-h1);
+            font-weight: 800;
+        }
+
+        .header-left p {
+            margin: 0;
+            color: #121518;
+            font-weight: 500;
+        }
+
+        /* THE HOVER BOX ADJUSTMENT 
+           Buttons are now precisely sized with a subtle hover
+        */
+        .header-right button {
+            background-color: var(--brand-power);
+            color: var(--white);
+            border: none;
+            padding: 8px 16px; /* Precise "50-range" visual height */
+            margin-left: 5px;
+            cursor: pointer;
+            font-size: var(--fs-btn);
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .header-right button:hover { 
+            background-color: #e70d14;
+            transform: translateY(-1px); /* Smallest lift for professional feel */
+            box-shadow: 0 4px 8px rgba(153, 6, 6, 0.2);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .content-area {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        /* INFORMATION SECTIONS: Yellow Green Background */
+        section {
+            background-color: var(--info-bg);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+        }
+
+        section h2 {
+            margin-top: 0;
+            color: var(--text-dark);
+            font-size: var(--fs-h2);
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        section p, section ul {
+            font-size: var(--fs-body);
+            margin: 10px 0;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #0d0607;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            header { flex-direction: column; text-align: center; gap: 15px; }
+            .header-right { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+            .header-right button { margin: 2px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <h1>PORTFOLIO</h1>
+    </div>
+    <div class="header-right">
+        <button onclick="scrollToSection('personal')">Personal Information</button>
+        <button onclick="scrollToSection('objective')">Career Objective</button>
+        <button onclick="scrollToSection('skills')">Skills</button>
+        <button onclick="scrollToSection('projects')">Projects</button>
+        <button onclick="scrollToSection('contact')">Contact </button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="content-area">
+
+        <section id="personal">
+            <h2>Personal Information</h2>
+            <p>Name: Mary Ann Descartin</p>
+            <p>Course: Bachelor of Science in Information Technology</p>
+            <p>Year: 3rd Year</p>
+        </section>
+
+        <section id="objective">
+            <h2>Career Objective</h2>
+            <p>To develop useful systems and applications while learning new technologies for future career.</p>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <ul>
+                <li>HTML basic</li>
+                <li>CSS styling</li>
+            </ul>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <ul>
+                <li>Mobile app project-
+                    A basic applicaton created for learning purpose.
+                </li>
+                <li>Basic Information system-
+                    A project fucused on storing and managing data efficiently.
+                </li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Information</h2>
+            <p>Email: maryanndescartin81@gmail.com</p>
+            <p>Contact Number: 09308259894</p>
+        </section>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 Mary Ann Descartin
+</footer>
+
+<script>
+function scrollToSection(sectionId) {
+    const section = document.getElementById(sectionId);
+    const headerOffset = 100; // adjust space from top (height of header + extra)
+    const sectionPosition = section.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+    window.scrollTo({
+        top: sectionPosition,
+        behavior: 'smooth'
+    });
+}
+</script>
+
+</body>
+</html>
